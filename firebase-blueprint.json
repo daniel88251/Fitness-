@@ -1,0 +1,81 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "User Profile",
+      "description": "Stores user-specific settings and profile information.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "description": "Firebase Auth UID" },
+        "displayName": { "type": "string" },
+        "email": { "type": "string" },
+        "photoURL": { "type": "string" },
+        "weight": { "type": "number", "description": "Weight in kg" },
+        "height": { "type": "number", "description": "Height in cm" },
+        "dailyStepGoal": { "type": "integer" },
+        "dailyCalorieGoal": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email"]
+    },
+    "Workout": {
+      "title": "Workout Session",
+      "description": "A recorded workout activity.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "description": "Owner's UID" },
+        "type": { "type": "string", "enum": ["corrida", "caminhada", "ciclismo"] },
+        "duration": { "type": "number", "description": "Duration in minutes" },
+        "distance": { "type": "number", "description": "Distance in km" },
+        "calories": { "type": "number" },
+        "timestamp": { "type": "string", "format": "date-time" },
+        "notes": { "type": "string" }
+      },
+      "required": ["uid", "type", "duration", "timestamp"]
+    },
+    "HealthMetric": {
+      "title": "Health Metric",
+      "description": "Daily health measurements like heart rate, sleep, or calories.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "type": { "type": "string", "enum": ["batimentos", "sono", "calorias", "peso"] },
+        "value": { "type": "number" },
+        "unit": { "type": "string" },
+        "timestamp": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "type", "value", "timestamp"]
+    },
+    "Challenge": {
+      "title": "Social Challenge",
+      "description": "A fitness challenge for multiple users.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "startDate": { "type": "string", "format": "date-time" },
+        "endDate": { "type": "string", "format": "date-time" },
+        "participants": { "type": "array", "items": { "type": "string" } },
+        "status": { "type": "string", "enum": ["active", "completed"] }
+      },
+      "required": ["title", "startDate", "endDate"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "UserProfile",
+      "description": "User profile documents."
+    },
+    "/workouts/{workoutId}": {
+      "schema": "Workout",
+      "description": "Individual workout sessions."
+    },
+    "/healthMetrics/{metricId}": {
+      "schema": "HealthMetric",
+      "description": "Daily health logs."
+    },
+    "/challenges/{challengeId}": {
+      "schema": "Challenge",
+      "description": "Global or group challenges."
+    }
+  }
+}
